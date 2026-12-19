@@ -6,4 +6,6 @@ window.P0_CONFIG = {
   API_BASE: isLocalSite ? "http://localhost:3001" : "https://sakura.<ton-tailnet>.ts.net",
   // Client ID de l'application Discord du bot
   BOT_CLIENT_ID: "1460310869320663040",
+  // Permissions requises par le bot; evite de lui accorder Administrator.
+  BOT_PERMISSIONS: "1374658194518",
 };

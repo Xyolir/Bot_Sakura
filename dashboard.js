@@ -2,7 +2,11 @@
 // Les autres fichiers (dashboard-embeds.js, dashboard-roles.js, dashboard-automod.js) s'enregistrent via P0Dashboard.modules.
 (function () {
   // Valeurs de secours si site-config.js n'a pas été copié à côté de dashboard.html
-  const { API_BASE, BOT_CLIENT_ID } = window.P0_CONFIG || { API_BASE: "http://localhost:3001", BOT_CLIENT_ID: "1460310869320663040" };
+  const { API_BASE, BOT_CLIENT_ID, BOT_PERMISSIONS } = window.P0_CONFIG || {
+    API_BASE: "http://localhost:3001",
+    BOT_CLIENT_ID: "1460310869320663040",
+    BOT_PERMISSIONS: "1374658194518",
+  };
   const $ = (id) => document.getElementById(id);
 
   const P0 = (window.P0Dashboard = {
@@ -88,9 +92,16 @@
   P0.api = async function (path, options = {}) {
     let res;
     try {
+      const headers = new Headers(options.headers || {});
+      if (options.body !== undefined && !headers.has("Content-Type")) {
+        headers.set("Content-Type", "application/json");
+      }
+      const token = getToken();
+      if (token) headers.set("Authorization", `Bearer ${token}`);
+
       res = await fetch(`${API_BASE}${path}`, {
         ...options,
-        headers: { "Content-Type": "application/json", ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}) },
+        headers,
       });
     } catch {
       throw Object.assign(new Error("network"), { code: "network" });
@@ -232,7 +243,7 @@
           target: "_blank",
           rel: "noopener",
           text: "Inviter le bot →",
-          href: `https://discord.com/oauth2/authorize?client_id=${BOT_CLIENT_ID}&permissions=8&scope=bot%20applications.commands&guild_id=${g.id}&disable_guild_select=true`,
+          href: `https://discord.com/oauth2/authorize?client_id=${BOT_CLIENT_ID}&permissions=${BOT_PERMISSIONS}&scope=bot%20applications.commands&guild_id=${g.id}&disable_guild_select=true`,
         }));
       } else {
         card.addEventListener("click", () => openGuildConfig(g).catch(showListError));
