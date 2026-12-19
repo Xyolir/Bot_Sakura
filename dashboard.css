@@ -76,8 +76,7 @@
 
 .guild-info h4{ font-weight:600; font-size:.98rem; }
 .guild-info p{ font-size:.85rem; color:var(--muted); }
-.guild-info .invite-link{ font-size:.85rem; color:var(--accent); text-decoration:none; }
-.guild-info .invite-link:hover{ text-decoration:underline; }
+.guild-info .private-guild-note{ margin-top:.3rem; font-size:.8rem; color:var(--muted); }
 
 /* ===== ONGLETS ===== */
 .tabs{

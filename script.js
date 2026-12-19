@@ -1,11 +1,5 @@
 /* ===== THEME ===== */
 const themeSwitch = document.getElementById("themeSwitch");
-const inviteBotButton = document.getElementById("inviteBotBtn");
-
-if (inviteBotButton && window.P0_CONFIG?.BOT_CLIENT_ID && window.P0_CONFIG?.BOT_PERMISSIONS) {
-    const { BOT_CLIENT_ID, BOT_PERMISSIONS } = window.P0_CONFIG;
-    inviteBotButton.href = `https://discord.com/oauth2/authorize?client_id=${BOT_CLIENT_ID}&permissions=${BOT_PERMISSIONS}&scope=bot%20applications.commands`;
-}
 
 if (localStorage.getItem("theme") === "dark") {
     document.body.classList.add("dark-mode");
