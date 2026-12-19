@@ -3,8 +3,8 @@
   const P0 = window.P0Dashboard;
   const { $, h } = P0;
 
-  const TOGGLES = ["enabled", "antiInvite", "antiLinks", "antiCaps", "antiMentions", "antiSpam", "notifyUser"];
-  const NUMBERS = ["timeoutMinutes", "spamLimit", "spamWindowSec", "capsMinLength", "capsMaxPercent", "maxMentions"];
+  const TOGGLES = ["enabled", "antiInvite", "antiRaid", "antiLinks", "antiCaps", "antiMentions", "antiSpam", "notifyUser"];
+  const NUMBERS = ["timeoutMinutes", "spamLimit", "spamWindowSec", "raidJoinThreshold", "raidWindowSec", "raidAlertCooldownSec", "capsMinLength", "capsMaxPercent", "maxMentions"];
   const SELECTS = ["action", "badWordsMode"];
 
   let badWords = [];
