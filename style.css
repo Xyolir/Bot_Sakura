@@ -1,5 +1,5 @@
 /* ==========================================================
-   SAKURA — base du site (accueil + dashboard)
+   NEXABOT — base du site (accueil + dashboard)
    Sobre, clair par défaut, thème sombre via body.dark-mode
    ========================================================== */
 
@@ -18,6 +18,7 @@
     --radius:10px;
     --radius-s:7px;
     --font:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --poster-image:url("backgroud-retro-ps2.png");
 }
 
 body.dark-mode{
@@ -40,6 +41,8 @@ html{ font-size:16px; -webkit-text-size-adjust:100%; }
 html, body{ overflow-x:hidden; }
 
 body{
+    position:relative;
+    isolation:isolate;
     min-height:100vh;
     display:flex;
     flex-direction:column;
@@ -51,16 +54,44 @@ body{
     transition:background .25s ease, color .25s ease;
 }
 
+body.home-page::before,
+body.dashboard-page::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background-image:var(--poster-image);
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+    pointer-events:none;
+}
+
+@media (max-width:560px){
+    :root{ --poster-image:url("telephone_1170x2532.png"); }
+}
+
+@media (min-width:561px) and (max-width:1100px) and (orientation:portrait){
+    :root{ --poster-image:url("tablette_portrait_2048x2732.png"); }
+}
+
+@media (min-width:561px) and (max-width:1100px) and (orientation:landscape){
+    :root{ --poster-image:url("tablette_paysage_2732x2048.png"); }
+}
+
 :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 
 /* ===== NAV ===== */
 nav{
+    position:relative;
+    z-index:1;
     display:flex;
     justify-content:space-between;
     align-items:center;
     gap:1.5rem;
     padding:1.1rem clamp(1.2rem, 4vw, 4rem);
     border-bottom:1px solid var(--line);
+    background:var(--bg);
 }
 
 .logo{

@@ -1,15 +1,15 @@
 {
   "folders": [
     {
-      "name": "Sakura - Site",
+      "name": "NexaBot - Site",
       "path": "."
     },
     {
-      "name": "Sakura - Bot",
+      "name": "NexaBot - Bot",
       "path": "..\\..\\bot_v26"
     },
     {
-      "name": "Sakura - MCP P0",
+      "name": "NexaBot - MCP P0",
       "path": "..\\..\\mcp-p0"
     }
   ],
@@ -17,6 +17,6 @@
     "files.exclude": {
       "**/node_modules": true
     },
-    "liveServer.settings.multiRootWorkspaceName": "Sakura - Site"
+    "liveServer.settings.multiRootWorkspaceName": "NexaBot - Site"
   }
 }
