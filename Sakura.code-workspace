@@ -1,0 +1,21 @@
+{
+  "folders": [
+    {
+      "name": "Sakura - Site",
+      "path": "."
+    },
+    {
+      "name": "Sakura - Bot",
+      "path": "..\\..\\bot_v26"
+    },
+    {
+      "name": "Sakura - MCP P0",
+      "path": "..\\..\\mcp-p0"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true
+    }
+  }
+}
