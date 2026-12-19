@@ -1,8 +1,9 @@
-// ⚠️ Le seul fichier à modifier quand tu changes d'adresse (hébergement, domaine...).
-// Utilisé par index.html (stats) ET dashboard.html.
+// En local, le site utilise l'API sur la machine. Ailleurs, il utilise l'API publique.
+const isLocalSite = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
 window.P0_CONFIG = {
-  // URL de l'API (le bot Node, voir api/server.js côté bot). En prod : "https://api.tondomaine.fr"
-  API_BASE: "http://localhost:3001",
+  // Remplacer par l'URL HTTPS de l'API déployée avant de publier le site.
+  API_BASE: isLocalSite ? "http://localhost:3001" : "https://sakura.<ton-tailnet>.ts.net",
   // Client ID de l'application Discord du bot
   BOT_CLIENT_ID: "1460310869320663040",
 };

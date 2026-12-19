@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Sakura : démarrer site + bot + API (Docker)",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder:Sakura - Bot}\\scripts\\start-local.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder:Sakura - Bot}",
+        "env": {
+          "SAKURA_SITE_DIR": "${workspaceFolder:Sakura - Site}"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}
