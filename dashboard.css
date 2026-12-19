@@ -3,11 +3,20 @@
    ========================================================== */
 
 .dash{
+    position:relative;
+    z-index:1;
     flex:1;
     width:min(1160px, 90%);
     margin:0 auto;
     padding-top:3rem;
 }
+
+#authGate{
+    width:min(100%, 36rem);
+}
+
+#authGate .description{ max-width:100%; }
+#authGate .btn{ max-width:100%; text-align:center; }
 
 .tag{
     font-size:.9rem;

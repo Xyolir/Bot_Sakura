@@ -84,7 +84,7 @@ body.dashboard-page::before{
 /* ===== NAV ===== */
 nav{
     position:relative;
-    z-index:1;
+    z-index:2;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -189,12 +189,23 @@ input:focus-visible + .slider{ outline:2px solid var(--accent); outline-offset:2
 .btn-danger:hover{ background:var(--danger); border-color:var(--danger); color:#fff; }
 
 /* ===== ACCUEIL ===== */
-main{ flex:1; }
+main{ position:relative; z-index:1; flex:1; }
 
 .hero{
     width:min(1100px, 90%);
     margin:0 auto;
     padding:clamp(3.5rem, 9vw, 7rem) 0 0;
+}
+
+.home-page .wordmark{ font-size:clamp(3.2rem, 10vw, 8rem); }
+
+.text-panel{
+    width:min(100%, 36rem);
+    padding:clamp(.85rem, 2vw, 1.15rem) clamp(.9rem, 2vw, 1.25rem);
+    border:1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    border-radius:var(--radius);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    box-shadow:0 10px 24px rgba(20, 12, 16, .12);
 }
 
 .wordmark{
@@ -274,8 +285,19 @@ main{ flex:1; }
 .feature-list h3{ font-size:1rem; font-weight:600; margin-bottom:.3rem; }
 .feature-list p{ color:var(--muted); font-size:.95rem; max-width:30rem; }
 
+.home-page .features h2,
+.home-page .feature-list h3,
+.home-page .feature-list p,
+.home-page .stats .card h2,
+.home-page .stats .card p{
+    -webkit-text-stroke:.25px var(--bg);
+    text-shadow:0 1px 2px var(--bg), 0 0 8px var(--bg);
+}
+
 /* ===== FOOTER ===== */
 footer{
+    position:relative;
+    z-index:1;
     margin-top:clamp(5rem, 10vw, 8rem);
     padding:1.6rem clamp(1.2rem, 4vw, 4rem);
     border-top:1px solid var(--line);
@@ -288,11 +310,21 @@ footer{
     nav{ flex-wrap:wrap; gap:.9rem 1.5rem; }
     .nav-links{ order:3; width:100%; gap:1.4rem; }
     .feature-list{ grid-template-columns:1fr; }
+    .home-page .stats{ grid-template-columns:1fr; }
+    .home-page .stats .card,
+    .home-page .stats .card + .card{
+        padding:1.1rem 0;
+        border-left:0;
+        border-bottom:1px solid var(--line);
+    }
 }
 
 @media (max-width:560px){
     .settings{ gap:1rem; }
-    .stats{ grid-template-columns:1fr; }
+    .home-page .wordmark{ font-size:clamp(2.4rem, 12vw, 3.2rem); }
+    .home-page .hero .description{ font-size:1rem; }
+    .home-page .private-notice{ font-size:.82rem; }
+    .home-page .stats{ grid-template-columns:1fr; }
     .stats .card, .stats .card + .card{ padding:1.1rem 0; border-left:0; border-bottom:1px solid var(--line); }
     .buttons .btn{ flex:1; text-align:center; }
 }
