@@ -7,9 +7,11 @@ Site statique de NexaBot : accueil + dashboard.
 
 ## Démarrage local
 
-Ouvre `Sakura.code-workspace`, puis appuie sur `Ctrl+Shift+B` (ou lance la tâche **NexaBot : démarrer site + bot + API (Docker)** via `Terminal > Run Task`). Elle démarre Docker Desktop si nécessaire, construit et lance le bot et son API, puis ouvre le dashboard sur `http://localhost:5500/dashboard.html`. Si aucun serveur de site n'est déjà actif sur le port 5500, elle en démarre un. L'API est disponible sur `http://localhost:3001` ; le tunnel Tailscale n'est pas démarré.
+Ouvre `Sakura.code-workspace`, puis appuie sur `Ctrl+Shift+B` (ou lance la tâche **NexaBot : démarrer site + bot + API (Docker)** via `Terminal > Run Task`). Elle démarre Docker Desktop si nécessaire, construit et lance le bot et son API, puis ouvre le dashboard sur `http://localhost:5500/dashboard.html`. Le serveur local n'utilise pas de cache pour les fichiers HTML, CSS et JavaScript et ouvre une URL actualisée pour éviter une ancienne page en cache. Live Server et Five Server sont configurés sur `localhost:5500`; ouvre-les depuis le dossier du site. N'en démarre qu'un à la fois avec la tâche, car ils ne peuvent pas partager le port 5500. Pour basculer du serveur de la tâche vers Live/Five Server, lance d'abord **NexaBot : arrêter le serveur du site local** dans `Terminal > Run Task`; le bot et son API restent actifs. L'API est disponible sur `http://localhost:3001` ; le tunnel Tailscale n'est pas démarré.
 
 Docker Desktop et le fichier `config.json` local du dossier `bot_v26` doivent être configurés. Le fichier de configuration reste local et est monté en lecture seule dans le conteneur.
+
+Après une modification CSS à publier, incrémente le paramètre `v` des liens de feuilles de style dans `index.html` et `dashboard.html` pour invalider le cache des navigateurs.
 
 ## Hébergement sur GitHub Pages
 

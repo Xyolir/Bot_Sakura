@@ -17,6 +17,11 @@
     "files.exclude": {
       "**/node_modules": true
     },
-    "liveServer.settings.multiRootWorkspaceName": "NexaBot - Site"
+    "liveServer.settings.multiRootWorkspaceName": "NexaBot - Site",
+    "liveServer.settings.host": "localhost",
+    "liveServer.settings.port": 5500,
+    "fiveServer.host": "localhost",
+    "fiveServer.port": 5500,
+    "fiveServer.injectBody": true
   }
 }
