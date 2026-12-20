@@ -63,8 +63,8 @@
   P0.roleReason = (reason) => ROLE_REASONS[reason] || "ce rôle ne peut pas être attribué";
 
   // ---------- Connexion : jeton de session (pas de cookie, donc compatible github.io + API sur une autre adresse) ----------
-  const TOKEN_KEY = "sakura_token";
-  const NONCE_KEY = "sakura_nonce";
+  const TOKEN_KEY = "nexabot_token";
+  const NONCE_KEY = "nexabot_nonce";
 
   function getToken() { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } }
   function clearToken() { try { localStorage.removeItem(TOKEN_KEY); } catch { /* stockage indisponible */ } }

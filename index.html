@@ -4,7 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NexaBot</title>
+<title>NexaBot — bot Discord privé</title>
+<meta name="description" content="NexaBot modère, accueille et organise ton serveur Discord. Automod, anti-raid, tickets, rôles à boutons, règlement et bienvenue, le tout réglé depuis un dashboard.">
+<meta name="theme-color" content="#f6f1f2">
+
+<!-- Aperçu lors d'un partage de lien. Pour que l'image s'affiche partout, remplace le chemin d'og:image
+     par l'adresse complète du site (https://…/img/og-image.jpg). -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="NexaBot — bot Discord privé">
+<meta property="og:description" content="Un assistant Discord qui modère, accueille et organise ton serveur.">
+<meta property="og:image" content="img/og-image.jpg">
+
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
 <link rel="stylesheet" href="style.css">
 
@@ -17,39 +30,34 @@
 
 <nav>
 
-    <div class="logo">
-        NexaBot
-    </div>
+    <a href="index.html" class="logo">
+        <img src="img/logo-64.png" alt="" width="32" height="32">
+        <span>NexaBot</span>
+    </a>
 
     <div class="nav-links">
-        <a href="index.html">Accueil</a>
+        <a href="index.html" aria-current="page">Accueil</a>
         <a href="index.html#fonctions">Fonctions</a>
         <a href="dashboard.html">Dashboard</a>
-        <a href="https://discord.gg/kDBUF2JGNp">Support</a>
+        <a href="https://discord.gg/kDBUF2JGNp" target="_blank" rel="noopener">Support</a>
     </div>
 
     <div class="settings">
 
         <div class="switch-container">
-
             <span>Thème</span>
-
             <label class="switch">
-                <input type="checkbox" id="themeSwitch">
+                <input type="checkbox" id="themeSwitch" aria-label="Thème sombre">
                 <span class="slider"></span>
             </label>
-
         </div>
 
         <div class="switch-container">
-
             <span>Son</span>
-
             <label class="switch">
-                <input type="checkbox" id="musicSwitch">
+                <input type="checkbox" id="musicSwitch" aria-label="Musique d'ambiance">
                 <span class="slider"></span>
             </label>
-
         </div>
 
     </div>
@@ -64,6 +72,7 @@
 <section class="hero">
 
     <div class="text-panel">
+        <p class="eyebrow">▶ 再生 · Bot Discord privé</p>
         <h1 class="wordmark">NexaBot</h1>
 
         <p class="description">
@@ -71,11 +80,10 @@
             Chaque réglage se fait depuis le dashboard, serveur par serveur.
         </p>
 
-        <p class="private-notice">🔒 NexaBot est un bot privé. Son ajout à un serveur nécessite l’autorisation préalable de son propriétaire.</p>
-    </div>
-
-    <div class="buttons">
-        <a href="dashboard.html" class="btn">Ouvrir le dashboard</a>
+        <div class="buttons">
+            <a href="dashboard.html" class="btn">Ouvrir le dashboard</a>
+            <a href="#fonctions" class="btn secondary">Voir les fonctions</a>
+        </div>
     </div>
 
     <div class="stats">
@@ -92,6 +100,8 @@
             <p>En ligne depuis</p>
         </div>
     </div>
+
+    <p class="private-notice">🔒 NexaBot est un bot privé. Son ajout à un serveur nécessite l’autorisation préalable de son propriétaire.</p>
 
 </section>
 
@@ -131,7 +141,8 @@
 </main>
 
 <footer>
-    NexaBot
+    <span>NexaBot · bot Discord privé</span>
+    <a href="https://discord.gg/kDBUF2JGNp" target="_blank" rel="noopener">Support</a>
 </footer>
 
 <script src="site-config.js"></script>

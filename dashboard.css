@@ -1,5 +1,6 @@
 /* ==========================================================
    DASHBOARD — s'appuie sur les variables de style.css
+   Fond très voilé (voir --veil), cartes translucides pour rester lisible.
    ========================================================== */
 
 .dash{
@@ -9,20 +10,26 @@
     width:min(1160px, 90%);
     margin:0 auto;
     padding-top:3rem;
+    padding-bottom:1rem;
 }
 
 #authGate{
     width:min(100%, 36rem);
+    margin-top:clamp(0rem, 4vh, 3rem);
 }
 
 #authGate .description{ max-width:100%; }
 #authGate .btn{ max-width:100%; text-align:center; }
 
 .tag{
-    font-size:.9rem;
-    color:var(--muted);
-    margin-bottom:.3rem;
+    font-size:.78rem;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:.5rem;
 }
+.tag::before{ content:"▶ "; }
 
 .panel h1{
     font-size:clamp(1.8rem, 4vw, 2.6rem);
@@ -36,6 +43,13 @@
     max-width:36rem;
     color:var(--muted);
     margin-bottom:2rem;
+}
+
+/* dans le dashboard, les textes d'intro et les messages d'état reposent sur un fond voilé : on les garde lisibles */
+.dash .tab-pane > .description,
+.dash #guildListView > .description{
+    color:var(--ink);
+    opacity:.8;
 }
 
 /* ===== BADGE UTILISATEUR (nav) ===== */
@@ -63,14 +77,16 @@
     align-items:center;
     gap:1rem;
     padding:1.1rem 1.2rem;
-    background:var(--surface);
+    background:var(--glass);
     border:1px solid var(--line);
     border-radius:var(--radius);
     cursor:pointer;
-    transition:border-color .2s, background .2s;
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    transition:border-color .2s, transform .2s;
 }
 
-.guild-card:hover{ border-color:var(--accent); }
+.guild-card:hover{ border-color:var(--accent); transform:translateY(-1px); }
 .guild-card.disabled{ cursor:default; opacity:.6; }
 .guild-card.disabled:hover{ border-color:var(--line); }
 
@@ -92,7 +108,10 @@
     display:flex;
     gap:.2rem;
     margin:1.5rem 0 2rem;
-    border-bottom:1px solid var(--line);
+    padding:0 .4rem;
+    background:var(--glass);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
     overflow-x:auto;
     scrollbar-width:none;
 }
@@ -102,8 +121,7 @@
     background:none;
     border:none;
     border-bottom:2px solid transparent;
-    margin-bottom:-1px;
-    padding:.7rem 1rem;
+    padding:.8rem 1rem;
     font-family:inherit;
     font-size:.95rem;
     color:var(--muted);
@@ -128,10 +146,12 @@
 .card.cfg-card,
 .card.embed-card{
     width:100%;
-    background:var(--surface);
+    background:var(--glass);
     border:1px solid var(--line);
     border-radius:var(--radius);
     padding:1.4rem;
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
 }
 
 .cfg-card h3,
