@@ -22,6 +22,6 @@
     "liveServer.settings.port": 5500,
     "fiveServer.host": "localhost",
     "fiveServer.port": 5500,
-    "fiveServer.injectBody": true
+    "fiveServer.injectBody": false
   }
 }
